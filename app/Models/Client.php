@@ -7,7 +7,7 @@
 namespace App\Models;
 
 use Database\Factories\ClientFactory;
-use Illuminate\Database\Eloquent\Model; // <-- LIGNE À AJOUTER
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
