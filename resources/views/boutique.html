@@ -20,6 +20,7 @@
   <p>{{ produitSelectionne.prix }} € HT, soit <strong>{{ prixTTC(produitSelectionne) }} € TTC</strong></p>
   <footer>
     <button class="secondary" @click="produitSelectionne = null">Fermer</button>
+    <button>Commander</button>
   </footer>
 </article>
       <div class="produits">
@@ -30,6 +31,17 @@
           <button @click="voirProduit(produit.id)">Voir le produit</button>
         </article>
       </div>
+      <h2>Ajouter un produit</h2>
+<form @submit.prevent="ajouterProduit">
+  <input v-model="nouveauProduit.nom" placeholder="Nom" required />
+  <input v-model="nouveauProduit.description" placeholder="Description" required />
+  <input v-model="nouveauProduit.lien_image" placeholder="Lien de l'image" required />
+  <div class="grid">
+    <input v-model.number="nouveauProduit.prix" type="number" step="0.01" placeholder="Prix HT" required />
+    <input v-model.number="nouveauProduit.tva" type="number" step="0.01" placeholder="TVA (%)" required />
+  </div>
+  <button type="submit">Ajouter</button>
+</form>
     </main>
 
     <script type="module">
@@ -39,6 +51,7 @@
         setup() {
   const produits = ref([]);
   const produitSelectionne = ref(null);
+  const nouveauProduit = ref(produitVide());
 
     function voirProduit(id) {
   fetch("/api/produits/" + id)
@@ -46,6 +59,22 @@
     .then((data) => (produitSelectionne.value = data));
 }
 
+function produitVide() {
+  return { nom: "", description: "", lien_image: "https://picsum.photos/300/200", prix: null, tva: 20 };
+}
+
+function ajouterProduit() {
+  fetch("/api/produits", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify(nouveauProduit.value),
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      produits.value.push(data);
+      nouveauProduit.value = produitVide();
+    });
+}
 
   function chargerProduits() {
     fetch("/api/produits")
@@ -60,7 +89,7 @@
   console.log("Ding ! 🍪 Votre code fonctionne !");
   chargerProduits();
 
-return { produits, produitSelectionne, prixTTC, voirProduit };
+return { produits, produitSelectionne, nouveauProduit, prixTTC, voirProduit, ajouterProduit };
 
 },
       }).mount("#app");
