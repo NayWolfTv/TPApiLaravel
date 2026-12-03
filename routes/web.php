@@ -9,3 +9,4 @@ Route::get('/', function () {
 Route::get('/boutique', function () {
     return view('boutique');
 });
+Route::get('/produits/{id}', [ProduitsController::class, "detail"]);

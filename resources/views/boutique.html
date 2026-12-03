@@ -13,11 +13,21 @@
     <main class="container" id="app">
       <h1>Ma boutique</h1>
       <p v-if="produits.length === 0">Aucun produit disponible.</p>
+      <article v-if="produitSelectionne">
+  <header>{{ produitSelectionne.nom }}</header>
+  <img :src="produitSelectionne.lien_image" :alt="produitSelectionne.nom" />
+  <p>{{ produitSelectionne.description }}</p>
+  <p>{{ produitSelectionne.prix }} € HT, soit <strong>{{ prixTTC(produitSelectionne) }} € TTC</strong></p>
+  <footer>
+    <button class="secondary" @click="produitSelectionne = null">Fermer</button>
+  </footer>
+</article>
       <div class="produits">
         <article v-for="produit in produits" :key="produit.id">
           <img :src="produit.lien_image" :alt="produit.nom" />
           <h3>{{ produit.nom }}</h3>
-          <p>{{ produit.prix }} € HT</p>
+          <p>{{ prixTTC(produit) }} € TTC</p>
+          <button @click="voirProduit(produit.id)">Voir le produit</button>
         </article>
       </div>
     </main>
@@ -28,6 +38,14 @@
       createApp({
         setup() {
   const produits = ref([]);
+  const produitSelectionne = ref(null);
+
+    function voirProduit(id) {
+  fetch("/api/produits/" + id)
+    .then((response) => response.json())
+    .then((data) => (produitSelectionne.value = data));
+}
+
 
   function chargerProduits() {
     fetch("/api/produits")
@@ -42,7 +60,8 @@
   console.log("Ding ! 🍪 Votre code fonctionne !");
   chargerProduits();
 
-  return { produits, prixTTC };
+return { produits, produitSelectionne, prixTTC, voirProduit };
+
 },
       }).mount("#app");
     </script>
