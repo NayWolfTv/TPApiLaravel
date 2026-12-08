@@ -2,6 +2,7 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CommandesController;
 use App\Http\Controllers\ProduitsController;
 
 Route::get('/user', function (Request $request) {

@@ -15,15 +15,14 @@
         <li><a href="commandes.html">Mes commandes</a></li>
       </ul>
     </nav>
-      <p>Client actuel : {{ idClient }}</p>
     <main class="container" id="app">
+      <p>Client actuel : {{ idClient }}</p>
       <article v-if="produit">
   <header><h1>{{ produit.nom }}</h1></header>
   <img :src="produit.lien_image" :alt="produit.nom" />
   <p>{{ produit.description }}</p>
   <p>{{ produit.prix }} € HT, soit <strong>{{ prixTTC(produit) }} € TTC</strong></p>
   <footer>
-    <button @click="commanderProduit(produit.id)">Commander</button>
     <button @click="commander">Commander</button>
     <a href="liste.html" role="button">Retour à la liste</a>
   </footer>
@@ -49,13 +48,13 @@
             .then((data) => (produit.value = data));
 
                 function commander() {
-  fetch(API + "/commandes", {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({ idClient: idClient.value, idProduit: produit.value.id, quantite: 1 }),
-  })
-    .then((response) => response.json())
-    .then(() => (message.value = produit.value.nom + " a été commandé 🎉"));
+                    fetch(API + "/commandes", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json", Accept: "application/json" },
+                        body: JSON.stringify({ idClient: idClient.value, idProduit: produit.value.id, quantite: 1 }),
+                    })
+                    .then((response) => response.json())
+                    .then(() => (message.value = produit.value.nom + " a été commandé 🎉"));
 }
 
           return { produit, prixTTC, commander, message, idClient, enregistrerIdClient, lireIdClient };

@@ -22,7 +22,7 @@ class ClientFactory extends Factory
         'nom' => $this->faker->firstName(),
         'prenom' => $this->faker->lastName(),
         'email' => $this->faker->unique()->safeEmail(),
-        'password' => '$2y$12$e5...your_hashed_password...', // ou Hash::make('password')
+        'password' => $this->faker->password(),
     ];
 }
 }

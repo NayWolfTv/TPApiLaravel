@@ -17,18 +17,27 @@
     </nav>
 
     <main class="container" id="app">
+    <p>Client actuel : {{ idClient }}</p>
       <h1>Mes commandes</h1>
       <label>
         Numéro de client
         <input v-model.number="idClient" type="number" min="1" @change="changerClient" />
       </label>
-
-      <!-- 👉 À vous : le tableau des commandes -->
+      <p v-if="commandes.length === 0">Aucune commande pour ce client.</p>
+<table v-else>
+  <tr v-for="commande in commandes" :key="commande.id">
+    <td>{{ commande.produit.nom }}</td>
+    <td>x {{ commande.quantite }}</td>
+    <td>
+      <button @click="supprimerCommande(commande.id)" class="secondary">Supprimer</button>
+    </td>
+  </tr>
+</table>
     </main>
 
     <script type="module">
       import { createApp, ref } from "https://unpkg.com/vue@3/dist/vue.esm-browser.js";
-      import { API, lireIdClient, enregistrerIdClient } from "./commun.js";
+      import { API, lireIdClient, enregistrerIdClient} from "./commun.js";
 
       createApp({
         setup() {
@@ -41,6 +50,11 @@
               .then((data) => (commandes.value = data));
           }
 
+          function supprimerCommande(id) {
+  fetch(API + "/commandes/" + id, { method: "DELETE", headers: { Accept: "application/json" } })
+    .then(() => chargerCommandes());
+          }
+
           function changerClient() {
             enregistrerIdClient(idClient.value);
             chargerCommandes();
@@ -48,7 +62,7 @@
 
           chargerCommandes();
 
-          return { idClient, commandes, changerClient };
+          return { idClient, commandes, changerClient, supprimerCommande };
         },
       }).mount("#app");
     </script>
