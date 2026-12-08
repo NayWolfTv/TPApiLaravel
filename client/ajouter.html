@@ -1,0 +1,11 @@
+<h2>Ajouter un produit</h2>
+<form @submit.prevent="ajouterProduit">
+  <input v-model="nouveauProduit.nom" placeholder="Nom" required />
+  <input v-model="nouveauProduit.description" placeholder="Description" required />
+  <input v-model="nouveauProduit.lien_image" placeholder="Lien de l'image" required />
+  <div class="grid">
+    <input v-model.number="nouveauProduit.prix" type="number" step="0.01" placeholder="Prix HT" required />
+    <input v-model.number="nouveauProduit.tva" type="number" step="0.01" placeholder="TVA (%)" required />
+  </div>
+  <button type="submit">Ajouter</button>
+</form>

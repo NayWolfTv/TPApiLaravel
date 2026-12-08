@@ -1,0 +1,60 @@
+      
+  const produitSelectionne = ref(null);
+  const nouveauProduit = ref(produitVide());
+  const nouvelleCommande = ref(commandeVide());
+  const idClient = ref(1);
+
+    
+function produitVide() {
+  return { nom: "", description: "", lien_image: "https://picsum.photos/300/200", prix: null, tva: 20 };
+}
+
+function commandeVide() {
+  return { idClient: null, idProduit: null };
+}
+
+function ajouterProduit() {
+  fetch("/api/produits", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify(nouveauProduit.value),
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      produits.value.push(data);
+      nouveauProduit.value = produitVide();
+    });
+}
+
+  function voirProduit(id) {
+  fetch(`${API}/produits/${id}`)
+    .then((response) => response.json())
+    .then((data) => (produitSelectionne.value = data));
+}
+
+
+
+
+    function commanderProduit(idProduit) {
+            if (!idClient.value) {
+          alert("Veuillez entrer un ID de client avant de commander.");
+          return;
+      }
+      nouvelleCommande.value = { idClient: idClient.value, idProduit: idProduit };
+
+      fetch("/api/commandes", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(nouvelleCommande.value),
+      })
+      .then((response) => response.json())
+      .then((data) => {
+          nouvelleCommande.value = data;
+          alert("Commande passée avec succès !");
+      });
+    }
+  
+
+
+return { produits, produitSelectionne, nouveauProduit, idClient, nouvelleCommande, prixTTC, voirProduit, ajouterProduit, commanderProduit};
+

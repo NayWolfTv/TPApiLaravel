@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ma boutique</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+    <style>
+      .produits { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+    </style>
+  </head>
+  <body>
+    <main class="container" id="app">
+      <h1>Ma boutique</h1>
+      <button @click="produits = []">Vider</button>
+      <p v-if="produits.length === 0">Aucun produit disponible.</p>
+</article>
+      <div class="produits">
+        <article v-for="produit in produits" :key="produit.id">
+          <img :src="produit.lien_image" :alt="produit.nom" />
+          <h3>{{ produit.nom }}</h3>
+          <p>{{ prixTTC(produit) }} € TTC</p>
+          <button @click="voirProduit(produit.id)">Voir le produit</button>
+        </article>
+      </div>
+    </main>
+
+    <script type="module">
+        import { API, prixTTC } from "./commun.js";
+import { createApp, ref } from "https://unpkg.com/vue@3/dist/vue.esm-browser.js";
+
+      createApp({
+        setup() {
+  const produits = ref([]);
+
+/*        function prixTTC(produit){
+        return (produit.prix * (1 + produit.tva / 100)).toFixed(2);
+    }
+*/
+
+
+  function chargerProduits() {
+    fetch(`${API}/produits`)
+      .then((response) => response.json())
+      .then((data) => (produits.value = data));
+  }
+
+
+  console.log("Ding ! 🍪 Votre code fonctionne !");
+    chargerProduits();
+  return { produits, prixTTC };
+  },
+      }).mount("#app");
+    </script>
+  </body>
+</html>

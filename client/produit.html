@@ -1,0 +1,10 @@
+<input type="number" v-model.number="idClient" placeholder="En tant que Client ..."/> 
+      <article v-if="produitSelectionne">
+  <header>{{ produitSelectionne.nom }}</header>
+  <img :src="produitSelectionne.lien_image" :alt="produitSelectionne.nom" />
+  <p>{{ produitSelectionne.description }}</p>
+  <p>{{ produitSelectionne.prix }} € HT, soit <strong>{{ prixTTC(produitSelectionne) }} € TTC</strong></p>
+  <footer>
+    <button class="secondary" @click="produitSelectionne = null">Fermer</button>
+    <button @click="commanderProduit(produitSelectionne.id)">Commander</button>
+  </footer>
