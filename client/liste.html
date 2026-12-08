@@ -20,6 +20,9 @@
     </nav>
     <main class="container" id="app">
       <h1>Ma boutique</h1>
+      <input type="number" v-model.number="idClient" placeholder="En tant que Client ..."/> 
+      <button @click="enregistrerIdClient(idClient)">Enregistrer</button>
+      <p>Client actuel : {{ idClient }}</p>
       <button @click="produits = []">Vider</button>
       <p v-if="produits.length === 0">Aucun produit disponible.</p>
 </article>
@@ -34,12 +37,13 @@
     </main>
 
     <script type="module">
-        import { API, prixTTC } from "./commun.js";
+        import { API, prixTTC, lireIdClient, enregistrerIdClient } from "./commun.js";
 import { createApp, ref } from "https://unpkg.com/vue@3/dist/vue.esm-browser.js";
 
       createApp({
         setup() {
   const produits = ref([]);
+  const idClient = ref(lireIdClient());
 
 /*        function prixTTC(produit){
         return (produit.prix * (1 + produit.tva / 100)).toFixed(2);
@@ -56,7 +60,7 @@ import { createApp, ref } from "https://unpkg.com/vue@3/dist/vue.esm-browser.js"
 
   console.log("Ding ! 🍪 Votre code fonctionne !");
     chargerProduits();
-  return { produits, prixTTC };
+  return { produits, prixTTC, idClient, enregistrerIdClient };
   },
       }).mount("#app");
     </script>

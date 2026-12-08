@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mes commandes - Ma boutique</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+  </head>
+  <body>
+    <nav class="container">
+      <ul><li><strong>Ma boutique</strong></li></ul>
+      <ul>
+        <li><a href="liste.html">Produits</a></li>
+        <li><a href="ajouter.html">Ajouter un produit</a></li>
+        <li><a href="commandes.html" aria-current="page">Mes commandes</a></li>
+      </ul>
+    </nav>
+
+    <main class="container" id="app">
+      <h1>Mes commandes</h1>
+      <label>
+        Numéro de client
+        <input v-model.number="idClient" type="number" min="1" @change="changerClient" />
+      </label>
+
+      <!-- 👉 À vous : le tableau des commandes -->
+    </main>
+
+    <script type="module">
+      import { createApp, ref } from "https://unpkg.com/vue@3/dist/vue.esm-browser.js";
+      import { API, lireIdClient, enregistrerIdClient } from "./commun.js";
+
+      createApp({
+        setup() {
+          const idClient = ref(lireIdClient());
+          const commandes = ref([]);
+
+          function chargerCommandes() {
+            fetch(API + "/commandes/" + idClient.value)
+              .then((response) => response.json())
+              .then((data) => (commandes.value = data));
+          }
+
+          function changerClient() {
+            enregistrerIdClient(idClient.value);
+            chargerCommandes();
+          }
+
+          chargerCommandes();
+
+          return { idClient, commandes, changerClient };
+        },
+      }).mount("#app");
+    </script>
+  </body>
+</html>

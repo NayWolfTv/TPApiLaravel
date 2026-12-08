@@ -15,7 +15,7 @@
         <li><a href="commandes.html">Mes commandes</a></li>
       </ul>
     </nav>
-
+      <p>Client actuel : {{ idClient }}</p>
     <main class="container" id="app">
       <article v-if="produit">
   <header><h1>{{ produit.nom }}</h1></header>
@@ -24,17 +24,22 @@
   <p>{{ produit.prix }} € HT, soit <strong>{{ prixTTC(produit) }} € TTC</strong></p>
   <footer>
     <button @click="commanderProduit(produit.id)">Commander</button>
+    <button @click="commander">Commander</button>
     <a href="liste.html" role="button">Retour à la liste</a>
   </footer>
+  </article>
+  <p v-if="message">{{ message }} <a href="commandes.html">Voir mes commandes</a></p>
     </main>
 
     <script type="module">
       import { createApp, ref } from "https://unpkg.com/vue@3/dist/vue.esm-browser.js";
-      import { API, prixTTC } from "./commun.js";
+      import { API, prixTTC, lireIdClient, enregistrerIdClient } from "./commun.js";
 
       createApp({
         setup() {
           const produit = ref(null);
+          const message = ref("");
+          const idClient = ref(lireIdClient());
 
           // produit.html?id=3 : on lit le 3 dans l'adresse de la page
           const id = new URLSearchParams(window.location.search).get("id");
@@ -43,13 +48,21 @@
             .then((response) => response.json())
             .then((data) => (produit.value = data));
 
-          return { produit, prixTTC };
+                function commander() {
+  fetch(API + "/commandes", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({ idClient: idClient.value, idProduit: produit.value.id, quantite: 1 }),
+  })
+    .then((response) => response.json())
+    .then(() => (message.value = produit.value.nom + " a été commandé 🎉"));
+}
+
+          return { produit, prixTTC, commander, message, idClient, enregistrerIdClient, lireIdClient };
         },
       }).mount("#app");
 
-      /*<input type="number" v-model.number="idClient" placeholder="En tant que Client ..."/> 
-      
-*/
+
     </script>
   </body>
 </html>
