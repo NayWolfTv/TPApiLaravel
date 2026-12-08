@@ -10,6 +10,14 @@
     </style>
   </head>
   <body>
+    <nav class="container">
+      <ul><li><strong>Ma boutique</strong></li></ul>
+      <ul>
+        <li><a href="liste.html">Produits</a></li>
+        <li><a href="ajouter.html" aria-current="page">Ajouter un produit</a></li>
+        <li><a href="commandes.html">Mes commandes</a></li>
+      </ul>
+    </nav>
     <main class="container" id="app">
       <h1>Ma boutique</h1>
       <button @click="produits = []">Vider</button>
@@ -20,7 +28,7 @@
           <img :src="produit.lien_image" :alt="produit.nom" />
           <h3>{{ produit.nom }}</h3>
           <p>{{ prixTTC(produit) }} € TTC</p>
-          <button @click="voirProduit(produit.id)">Voir le produit</button>
+          <a :href="'produit.html?id=' + produit.id" role="button">Voir</a>
         </article>
       </div>
     </main>

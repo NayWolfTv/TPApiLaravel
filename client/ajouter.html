@@ -1,4 +1,23 @@
-<h2>Ajouter un produit</h2>
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ajouter un produit - Ma boutique</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+  </head>
+  <body>
+    <nav class="container">
+      <ul><li><strong>Ma boutique</strong></li></ul>
+      <ul>
+        <li><a href="liste.html">Produits</a></li>
+        <li><a href="ajouter.html" aria-current="page">Ajouter un produit</a></li>
+        <li><a href="commandes.html">Mes commandes</a></li>
+      </ul>
+    </nav>
+
+    <main class="container" id="app">
+      <h2>Ajouter un produit</h2>
 <form @submit.prevent="ajouterProduit">
   <input v-model="nouveauProduit.nom" placeholder="Nom" required />
   <input v-model="nouveauProduit.description" placeholder="Description" required />
@@ -9,3 +28,28 @@
   </div>
   <button type="submit">Ajouter</button>
 </form>
+    </main>
+
+    <script type="module">
+      import { createApp, ref } from "https://unpkg.com/vue@3/dist/vue.esm-browser.js";
+      import { API } from "./commun.js";
+
+      createApp({
+        setup() {
+          const nouveauProduit = ref({ nom: "", description: "", lien_image: "https://picsum.photos/300/200", prix: null, tva: 20 });
+
+          function ajouterProduit() {
+  fetch(API + "/produits", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify(nouveauProduit.value),
+  })
+    .then((response) => response.json())
+    .then((data) => (window.location.href = "produit.html?id=" + data.id));
+}
+          return { nouveauProduit, ajouterProduit };
+        },
+      }).mount("#app");
+    </script>
+  </body>
+</html>
